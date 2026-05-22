@@ -1,0 +1,98 @@
+[
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\xml_file_paths.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\xml\\file_paths.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_back.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_back.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_item_image_attachment.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\item_image_attachment.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_fragment_notes.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\fragment_notes.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_image.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_image.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_main.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_editor.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_editor.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_add.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_add.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_dialog_category_list.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_category_list.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_folder_notes.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_folder_notes.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_folder.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_folder.xml"
+    },
+    {
+        "merged": "com.noteapp-merged_res-39:/layout_dialog_datetime_picker.xml.flat",
+        "source": "com.noteapp-main-41:/layout/dialog_datetime_picker.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_dialog_datetime_picker.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_datetime_picker.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_item_note.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\item_note.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\menu_editor_menu.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\menu\\editor_menu.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_dialog_create_folder.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_create_folder.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_search.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_search.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_dialog_category_edit.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_category_edit.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_folder_list.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_folder_list.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_item_color.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\item_color.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\menu_main_menu.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\menu\\main_menu.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_lock.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_lock.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_bg_category_chip.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\bg_category_chip.xml"
+    }
+]

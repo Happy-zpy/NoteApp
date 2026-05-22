@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#FFFF6F00</color>
+    <color name="background">#FFF5F5F5</color>
+    <color name="chip_others">#FF9E9E9E</color>
+    <color name="chip_passwords">#FFFF9800</color>
+    <color name="chip_personal">#FF2196F3</color>
+    <color name="chip_work">#FF4CAF50</color>
+    <color name="on_surface">#FF212121</color>
+    <color name="primary">#FF1E88E5</color>
+    <color name="primary_dark">#FF1565C0</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="text_secondary">#FF757575</color>
+    <string name="add_category">添加分类</string>
+    <string name="add_image">添加图片</string>
+    <string name="add_note">新建笔记</string>
+    <string name="app_name">记事本</string>
+    <string name="cancel">取消</string>
+    <string name="category">分类</string>
+    <string name="category_color">分类颜色</string>
+    <string name="category_name">分类名称</string>
+    <string name="delete">删除</string>
+    <string name="delete_category_confirm">删除此分类？笔记将变为未分类。</string>
+    <string name="delete_note_confirm">确定删除这条笔记？</string>
+    <string name="discard">放弃</string>
+    <string name="discard_changes_msg">放弃未保存的修改？</string>
+    <string name="edit">编辑</string>
+    <string name="edit_category">编辑分类</string>
+    <string name="edit_note">编辑笔记</string>
+    <string name="empty_title_note">无标题</string>
+    <string name="error_loading_notes">加载失败</string>
+    <string name="export">导出</string>
+    <string name="manage_categories">管理分类</string>
+    <string name="no_notes">暂无笔记</string>
+    <string name="no_results">未找到匹配的笔记</string>
+    <string name="note_content">内容</string>
+    <string name="note_deleted">笔记已删除</string>
+    <string name="note_saved">笔记已保存</string>
+    <string name="note_title">标题</string>
+    <string name="preview">预览</string>
+    <string name="retry">重试</string>
+    <string name="save">保存</string>
+    <string name="search">搜索</string>
+    <string name="search_hint">搜索笔记…</string>
+    <string name="share">分享</string>
+    <string name="tab_all">全部</string>
+    <string name="uncategorized">未分类</string>
+    <string name="undo">撤销</string>
+    <style name="MarkdownToolButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="Theme.NoteApp" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:colorBackground">@color/background</item>
+    </style>
+</resources>

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -sL \"https://services.gradle.org/distributions/gradle-8.5-bin.zip\" -o /tmp/gradle-8.5-bin.zip)",
+      "Bash(unzip -q /tmp/gradle-8.5-bin.zip -d /tmp/)",
+      "Bash(/tmp/gradle-8.5/bin/gradle wrapper *)",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/gradle/gradle/v8.5.0/gradle/wrapper/gradle-wrapper.jar\" -o /d/workspace/note/gradle/wrapper/gradle-wrapper.jar)",
+      "Bash(export ANDROID_HOME=\"/d/Android/Sdk\")",
+      "Bash(export JAVA_HOME=\"/d/jdk-17\")",
+      "Bash(cmd.exe /c \"set ANDROID_HOME=D:\\\\\\\\Android\\\\\\\\Sdk && set JAVA_HOME=D:\\\\\\\\jdk-17 && gradlew.bat assembleDebug\")",
+      "Bash(/d/jdk-17/bin/java -classpath \"gradle/wrapper/gradle-wrapper.jar\" org.gradle.wrapper.GradleWrapperMain assembleDebug)",
+      "Read(//d/Android/Sdk/**)",
+      "Bash(find /d -name \"gradle-*.zip\")",
+      "Read(//c/Users/20489/.gradle/wrapper/dists/**)",
+      "Read(//c/Users/20489/.gradle/**)"
+    ]
+  }
+}

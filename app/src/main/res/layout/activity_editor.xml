@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_back"
+        app:menu="@menu/editor_menu" />
+
+    <LinearLayout
+        android:id="@+id/markdownToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        android:background="@color/surface">
+
+        <Button android:id="@+id/btnBold" android:text="B" style="@style/MarkdownToolButton"
+            android:layout_width="40dp" android:layout_height="36dp"
+            android:textStyle="bold" android:layout_marginEnd="2dp"/>
+        <Button android:id="@+id/btnItalic" android:text="I" style="@style/MarkdownToolButton"
+            android:layout_width="40dp" android:layout_height="36dp"
+            android:textStyle="italic" android:layout_marginEnd="2dp"/>
+        <Button android:id="@+id/btnHeading" android:text="H" style="@style/MarkdownToolButton"
+            android:layout_width="40dp" android:layout_height="36dp" android:layout_marginEnd="2dp"/>
+        <Button android:id="@+id/btnCode" android:text="&lt;&gt;" style="@style/MarkdownToolButton"
+            android:layout_width="40dp" android:layout_height="36dp" android:layout_marginEnd="2dp"/>
+        <Button android:id="@+id/btnList" android:text="-" style="@style/MarkdownToolButton"
+            android:layout_width="40dp" android:layout_height="36dp" android:layout_marginEnd="2dp"/>
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/etTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/note_title"
+        android:padding="12dp"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:background="@null"
+        android:maxLines="2" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <EditText
+            android:id="@+id/etContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:hint="@string/note_content"
+            android:padding="12dp"
+            android:gravity="top"
+            android:background="@null"
+            android:textSize="16sp" />
+
+        <ScrollView
+            android:id="@+id/previewScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvPreview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp" />
+        </ScrollView>
+    </FrameLayout>
+
+    <HorizontalScrollView
+        android:id="@+id/imageScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/imageContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <Spinner
+        android:id="@+id/spinnerCategory"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:padding="8dp" />
+</LinearLayout>

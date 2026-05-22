@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_search"
+        android:title="@string/search"
+        android:icon="@android:drawable/ic_menu_search"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_folders"
+        android:title="笔记夹"
+        android:icon="@drawable/ic_folder"
+        app:showAsAction="always"
+        app:iconTint="@android:color/white" />
+    <item
+        android:id="@+id/action_manage_categories"
+        android:title="@string/manage_categories"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        app:showAsAction="never" />
+</menu>
