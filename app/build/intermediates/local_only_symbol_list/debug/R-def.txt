@@ -84,6 +84,9 @@ layout item_image_attachment
 layout item_note
 menu editor_menu
 menu main_menu
+mipmap ic_launcher
+mipmap ic_launcher_foreground
+mipmap ic_launcher_round
 string add_category
 string add_image
 string add_note

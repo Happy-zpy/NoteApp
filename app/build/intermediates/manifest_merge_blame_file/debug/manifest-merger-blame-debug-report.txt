@@ -39,7 +39,7 @@
 23-->[androidx.core:core:1.9.0] D:\Android\.gradle\caches\transforms-3\69031d9de34e6ae4e80492f7a424b6d1\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
 24
 25    <application
-25-->D:\workspace\note\app\src\main\AndroidManifest.xml:12:5-59:19
+25-->D:\workspace\note\app\src\main\AndroidManifest.xml:12:5-60:19
 26        android:name="com.noteapp.NoteApp"
 26-->D:\workspace\note\app\src\main\AndroidManifest.xml:13:9-32
 27        android:allowBackup="true"
@@ -48,155 +48,157 @@
 28-->[androidx.core:core:1.9.0] D:\Android\.gradle\caches\transforms-3\69031d9de34e6ae4e80492f7a424b6d1\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
 29        android:debuggable="true"
 30        android:extractNativeLibs="false"
-31        android:icon="@android:mipmap/sym_def_app_icon"
-31-->D:\workspace\note\app\src\main\AndroidManifest.xml:15:9-56
+31        android:icon="@mipmap/ic_launcher"
+31-->D:\workspace\note\app\src\main\AndroidManifest.xml:15:9-43
 32        android:label="@string/app_name"
-32-->D:\workspace\note\app\src\main\AndroidManifest.xml:16:9-41
-33        android:supportsRtl="true"
-33-->D:\workspace\note\app\src\main\AndroidManifest.xml:17:9-35
-34        android:testOnly="true"
-35        android:theme="@style/Theme.NoteApp" >
-35-->D:\workspace\note\app\src\main\AndroidManifest.xml:18:9-45
-36        <activity
-36-->D:\workspace\note\app\src\main\AndroidManifest.xml:21:9-28:20
-37            android:name="com.noteapp.ui.main.MainActivity"
-37-->D:\workspace\note\app\src\main\AndroidManifest.xml:22:13-49
-38            android:exported="true" >
-38-->D:\workspace\note\app\src\main\AndroidManifest.xml:23:13-36
-39            <intent-filter>
-39-->D:\workspace\note\app\src\main\AndroidManifest.xml:24:13-27:29
-40                <action android:name="android.intent.action.MAIN" />
-40-->D:\workspace\note\app\src\main\AndroidManifest.xml:25:17-69
-40-->D:\workspace\note\app\src\main\AndroidManifest.xml:25:25-66
-41
-42                <category android:name="android.intent.category.LAUNCHER" />
-42-->D:\workspace\note\app\src\main\AndroidManifest.xml:26:17-77
-42-->D:\workspace\note\app\src\main\AndroidManifest.xml:26:27-74
-43            </intent-filter>
-44        </activity>
-45        <activity
-45-->D:\workspace\note\app\src\main\AndroidManifest.xml:30:9-32:40
-46            android:name="com.noteapp.ui.editor.EditorActivity"
-46-->D:\workspace\note\app\src\main\AndroidManifest.xml:31:13-53
-47            android:exported="false" />
-47-->D:\workspace\note\app\src\main\AndroidManifest.xml:32:13-37
-48        <activity
-48-->D:\workspace\note\app\src\main\AndroidManifest.xml:34:9-36:40
-49            android:name="com.noteapp.ui.search.SearchActivity"
-49-->D:\workspace\note\app\src\main\AndroidManifest.xml:35:13-53
-50            android:exported="false" />
-50-->D:\workspace\note\app\src\main\AndroidManifest.xml:36:13-37
-51        <activity
-51-->D:\workspace\note\app\src\main\AndroidManifest.xml:38:9-40:40
-52            android:name="com.noteapp.ui.folder.FolderListActivity"
-52-->D:\workspace\note\app\src\main\AndroidManifest.xml:39:13-57
-53            android:exported="false" />
-53-->D:\workspace\note\app\src\main\AndroidManifest.xml:40:13-37
-54        <activity
-54-->D:\workspace\note\app\src\main\AndroidManifest.xml:42:9-44:40
-55            android:name="com.noteapp.ui.folder.FolderNotesActivity"
-55-->D:\workspace\note\app\src\main\AndroidManifest.xml:43:13-58
-56            android:exported="false" />
-56-->D:\workspace\note\app\src\main\AndroidManifest.xml:44:13-37
-57
-58        <receiver
-58-->D:\workspace\note\app\src\main\AndroidManifest.xml:46:9-48:40
-59            android:name="com.noteapp.receiver.NoteReminderReceiver"
-59-->D:\workspace\note\app\src\main\AndroidManifest.xml:47:13-58
-60            android:exported="false" />
-60-->D:\workspace\note\app\src\main\AndroidManifest.xml:48:13-37
-61
-62        <provider
-63            android:name="androidx.core.content.FileProvider"
-63-->D:\workspace\note\app\src\main\AndroidManifest.xml:51:13-62
-64            android:authorities="com.noteapp.fileprovider"
-64-->D:\workspace\note\app\src\main\AndroidManifest.xml:52:13-64
-65            android:exported="false"
-65-->D:\workspace\note\app\src\main\AndroidManifest.xml:53:13-37
-66            android:grantUriPermissions="true" >
-66-->D:\workspace\note\app\src\main\AndroidManifest.xml:54:13-47
-67            <meta-data
-67-->D:\workspace\note\app\src\main\AndroidManifest.xml:55:13-57:54
-68                android:name="android.support.FILE_PROVIDER_PATHS"
-68-->D:\workspace\note\app\src\main\AndroidManifest.xml:56:17-67
-69                android:resource="@xml/file_paths" />
-69-->D:\workspace\note\app\src\main\AndroidManifest.xml:57:17-51
-70        </provider>
-71
-72        <service
-72-->[androidx.room:room-runtime:2.6.1] D:\Android\.gradle\caches\transforms-3\3293b5af9cd4ea389da93df4f81ecba5\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
-73            android:name="androidx.room.MultiInstanceInvalidationService"
-73-->[androidx.room:room-runtime:2.6.1] D:\Android\.gradle\caches\transforms-3\3293b5af9cd4ea389da93df4f81ecba5\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
-74            android:directBootAware="true"
-74-->[androidx.room:room-runtime:2.6.1] D:\Android\.gradle\caches\transforms-3\3293b5af9cd4ea389da93df4f81ecba5\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
-75            android:exported="false" />
-75-->[androidx.room:room-runtime:2.6.1] D:\Android\.gradle\caches\transforms-3\3293b5af9cd4ea389da93df4f81ecba5\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
-76
-77        <provider
-77-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
-78            android:name="androidx.startup.InitializationProvider"
-78-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
-79            android:authorities="com.noteapp.androidx-startup"
-79-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
-80            android:exported="false" >
-80-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
-81            <meta-data
-81-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
-82                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-82-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
-83                android:value="androidx.startup" />
-83-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
-84            <meta-data
-84-->[androidx.lifecycle:lifecycle-process:2.7.0] D:\Android\.gradle\caches\transforms-3\74a6ef1070bc3a8b75eba0c2043da6c1\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
-85                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-85-->[androidx.lifecycle:lifecycle-process:2.7.0] D:\Android\.gradle\caches\transforms-3\74a6ef1070bc3a8b75eba0c2043da6c1\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
-86                android:value="androidx.startup" />
-86-->[androidx.lifecycle:lifecycle-process:2.7.0] D:\Android\.gradle\caches\transforms-3\74a6ef1070bc3a8b75eba0c2043da6c1\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
-87            <meta-data
-87-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
-88                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-88-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
-89                android:value="androidx.startup" />
-89-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
-90        </provider>
-91
-92        <receiver
-92-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
-93            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-93-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
-94            android:directBootAware="false"
-94-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
-95            android:enabled="true"
-95-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
-96            android:exported="true"
-96-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
-97            android:permission="android.permission.DUMP" >
-97-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
-98            <intent-filter>
-98-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
-99                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-99-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
-99-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
-100            </intent-filter>
-101            <intent-filter>
-101-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
-102                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-102-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
-102-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
-103            </intent-filter>
-104            <intent-filter>
-104-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
-105                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-105-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
-105-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
-106            </intent-filter>
-107            <intent-filter>
-107-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
-108                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-108-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
-108-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
-109            </intent-filter>
-110        </receiver>
-111    </application>
-112
-113</manifest>
+32-->D:\workspace\note\app\src\main\AndroidManifest.xml:17:9-41
+33        android:roundIcon="@mipmap/ic_launcher_round"
+33-->D:\workspace\note\app\src\main\AndroidManifest.xml:16:9-54
+34        android:supportsRtl="true"
+34-->D:\workspace\note\app\src\main\AndroidManifest.xml:18:9-35
+35        android:testOnly="true"
+36        android:theme="@style/Theme.NoteApp" >
+36-->D:\workspace\note\app\src\main\AndroidManifest.xml:19:9-45
+37        <activity
+37-->D:\workspace\note\app\src\main\AndroidManifest.xml:22:9-29:20
+38            android:name="com.noteapp.ui.main.MainActivity"
+38-->D:\workspace\note\app\src\main\AndroidManifest.xml:23:13-49
+39            android:exported="true" >
+39-->D:\workspace\note\app\src\main\AndroidManifest.xml:24:13-36
+40            <intent-filter>
+40-->D:\workspace\note\app\src\main\AndroidManifest.xml:25:13-28:29
+41                <action android:name="android.intent.action.MAIN" />
+41-->D:\workspace\note\app\src\main\AndroidManifest.xml:26:17-69
+41-->D:\workspace\note\app\src\main\AndroidManifest.xml:26:25-66
+42
+43                <category android:name="android.intent.category.LAUNCHER" />
+43-->D:\workspace\note\app\src\main\AndroidManifest.xml:27:17-77
+43-->D:\workspace\note\app\src\main\AndroidManifest.xml:27:27-74
+44            </intent-filter>
+45        </activity>
+46        <activity
+46-->D:\workspace\note\app\src\main\AndroidManifest.xml:31:9-33:40
+47            android:name="com.noteapp.ui.editor.EditorActivity"
+47-->D:\workspace\note\app\src\main\AndroidManifest.xml:32:13-53
+48            android:exported="false" />
+48-->D:\workspace\note\app\src\main\AndroidManifest.xml:33:13-37
+49        <activity
+49-->D:\workspace\note\app\src\main\AndroidManifest.xml:35:9-37:40
+50            android:name="com.noteapp.ui.search.SearchActivity"
+50-->D:\workspace\note\app\src\main\AndroidManifest.xml:36:13-53
+51            android:exported="false" />
+51-->D:\workspace\note\app\src\main\AndroidManifest.xml:37:13-37
+52        <activity
+52-->D:\workspace\note\app\src\main\AndroidManifest.xml:39:9-41:40
+53            android:name="com.noteapp.ui.folder.FolderListActivity"
+53-->D:\workspace\note\app\src\main\AndroidManifest.xml:40:13-57
+54            android:exported="false" />
+54-->D:\workspace\note\app\src\main\AndroidManifest.xml:41:13-37
+55        <activity
+55-->D:\workspace\note\app\src\main\AndroidManifest.xml:43:9-45:40
+56            android:name="com.noteapp.ui.folder.FolderNotesActivity"
+56-->D:\workspace\note\app\src\main\AndroidManifest.xml:44:13-58
+57            android:exported="false" />
+57-->D:\workspace\note\app\src\main\AndroidManifest.xml:45:13-37
+58
+59        <receiver
+59-->D:\workspace\note\app\src\main\AndroidManifest.xml:47:9-49:40
+60            android:name="com.noteapp.receiver.NoteReminderReceiver"
+60-->D:\workspace\note\app\src\main\AndroidManifest.xml:48:13-58
+61            android:exported="false" />
+61-->D:\workspace\note\app\src\main\AndroidManifest.xml:49:13-37
+62
+63        <provider
+64            android:name="androidx.core.content.FileProvider"
+64-->D:\workspace\note\app\src\main\AndroidManifest.xml:52:13-62
+65            android:authorities="com.noteapp.fileprovider"
+65-->D:\workspace\note\app\src\main\AndroidManifest.xml:53:13-64
+66            android:exported="false"
+66-->D:\workspace\note\app\src\main\AndroidManifest.xml:54:13-37
+67            android:grantUriPermissions="true" >
+67-->D:\workspace\note\app\src\main\AndroidManifest.xml:55:13-47
+68            <meta-data
+68-->D:\workspace\note\app\src\main\AndroidManifest.xml:56:13-58:54
+69                android:name="android.support.FILE_PROVIDER_PATHS"
+69-->D:\workspace\note\app\src\main\AndroidManifest.xml:57:17-67
+70                android:resource="@xml/file_paths" />
+70-->D:\workspace\note\app\src\main\AndroidManifest.xml:58:17-51
+71        </provider>
+72
+73        <service
+73-->[androidx.room:room-runtime:2.6.1] D:\Android\.gradle\caches\transforms-3\3293b5af9cd4ea389da93df4f81ecba5\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+74            android:name="androidx.room.MultiInstanceInvalidationService"
+74-->[androidx.room:room-runtime:2.6.1] D:\Android\.gradle\caches\transforms-3\3293b5af9cd4ea389da93df4f81ecba5\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+75            android:directBootAware="true"
+75-->[androidx.room:room-runtime:2.6.1] D:\Android\.gradle\caches\transforms-3\3293b5af9cd4ea389da93df4f81ecba5\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+76            android:exported="false" />
+76-->[androidx.room:room-runtime:2.6.1] D:\Android\.gradle\caches\transforms-3\3293b5af9cd4ea389da93df4f81ecba5\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+77
+78        <provider
+78-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+79            android:name="androidx.startup.InitializationProvider"
+79-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+80            android:authorities="com.noteapp.androidx-startup"
+80-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+81            android:exported="false" >
+81-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+82            <meta-data
+82-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+83                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+83-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+84                android:value="androidx.startup" />
+84-->[androidx.emoji2:emoji2:1.2.0] D:\Android\.gradle\caches\transforms-3\986cb90b811bf58fb8e8ff4e6584552d\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+85            <meta-data
+85-->[androidx.lifecycle:lifecycle-process:2.7.0] D:\Android\.gradle\caches\transforms-3\74a6ef1070bc3a8b75eba0c2043da6c1\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
+86                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+86-->[androidx.lifecycle:lifecycle-process:2.7.0] D:\Android\.gradle\caches\transforms-3\74a6ef1070bc3a8b75eba0c2043da6c1\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
+87                android:value="androidx.startup" />
+87-->[androidx.lifecycle:lifecycle-process:2.7.0] D:\Android\.gradle\caches\transforms-3\74a6ef1070bc3a8b75eba0c2043da6c1\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
+88            <meta-data
+88-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+89                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+89-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+90                android:value="androidx.startup" />
+90-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+91        </provider>
+92
+93        <receiver
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+94            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+94-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+95            android:directBootAware="false"
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+96            android:enabled="true"
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+97            android:exported="true"
+97-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+98            android:permission="android.permission.DUMP" >
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+99            <intent-filter>
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+100                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+100-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+100-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+101            </intent-filter>
+102            <intent-filter>
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+103                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+104            </intent-filter>
+105            <intent-filter>
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+106                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+107            </intent-filter>
+108            <intent-filter>
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+109                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+109-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+109-->[androidx.profileinstaller:profileinstaller:1.3.0] D:\Android\.gradle\caches\transforms-3\92e8251532aef0a688bfdf15bbedba07\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+110            </intent-filter>
+111        </receiver>
+112    </application>
+113
+114</manifest>
