@@ -6,13 +6,13 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.media.Ringtone;
 import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
 
 import androidx.core.app.NotificationCompat;
 
-import com.noteapp.R;
 import com.noteapp.ui.editor.EditorActivity;
 
 public class NoteReminderReceiver extends BroadcastReceiver {
@@ -41,6 +41,14 @@ public class NoteReminderReceiver extends BroadcastReceiver {
             alarmSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
         }
 
+        // Play sound directly
+        if (alarmSound != null) {
+            Ringtone ringtone = RingtoneManager.getRingtone(context, alarmSound);
+            if (ringtone != null) {
+                ringtone.play();
+            }
+        }
+
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle("📝 笔记提醒")
@@ -60,6 +68,16 @@ public class NoteReminderReceiver extends BroadcastReceiver {
 
     public static void createNotificationChannel(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            if (manager != null) {
+                manager.deleteNotificationChannel(CHANNEL_ID);
+            }
+
+            Uri sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+            if (sound == null) {
+                sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+            }
+
             NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
                     CHANNEL_NAME,
@@ -67,7 +85,9 @@ public class NoteReminderReceiver extends BroadcastReceiver {
             );
             channel.setDescription("笔记提醒通知");
             channel.enableVibration(true);
-            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            if (sound != null) {
+                channel.setSound(sound, null);
+            }
             if (manager != null) {
                 manager.createNotificationChannel(channel);
             }

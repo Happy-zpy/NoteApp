@@ -82,6 +82,11 @@ public class NotesFragment extends Fragment {
                         folder.getCategoryId() != null ? folder.getCategoryId() : -1L);
                 startActivity(intent);
             }
+
+            @Override
+            public void onNoteLongClick(NoteWithCategory note) {
+                noteRepo.toggleCompleted(note.getNote());
+            }
         });
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setAdapter(adapter);
@@ -104,7 +109,7 @@ public class NotesFragment extends Fragment {
         // Load folders
         LiveData<List<NoteFolder>> folderList;
         if (categoryId == null) {
-            folderList = folderRepo.getUncategorizedFolders();
+            folderList = folderRepo.getAllFolders();
         } else {
             folderList = folderRepo.getFoldersByCategory(categoryId);
         }

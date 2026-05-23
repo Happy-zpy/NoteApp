@@ -61,6 +61,9 @@ public class SearchActivity extends AppCompatActivity {
             }
             @Override
             public void onFolderClick(com.noteapp.data.local.entity.NoteFolder folder) {}
+
+            @Override
+            public void onNoteLongClick(NoteWithCategory note) {}
         });
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);

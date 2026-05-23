@@ -50,13 +50,15 @@ public final class NoteDao_Impl implements NoteDao {
 
   private final SharedSQLiteStatement __preparedStmtOfArchiveNote;
 
+  private final SharedSQLiteStatement __preparedStmtOfSetCompleted;
+
   public NoteDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
     this.__insertionAdapterOfNote = new EntityInsertionAdapter<Note>(__db) {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `notes` (`id`,`title`,`content`,`category_id`,`is_favorite`,`is_archived`,`created_at`,`updated_at`,`is_encrypted`,`encryption_salt`,`encryption_iv`,`reminder_time`,`has_reminder`,`folder_id`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR REPLACE INTO `notes` (`id`,`title`,`content`,`category_id`,`is_favorite`,`is_archived`,`created_at`,`updated_at`,`is_encrypted`,`encryption_salt`,`encryption_iv`,`reminder_time`,`has_reminder`,`folder_id`,`is_completed`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -103,6 +105,8 @@ public final class NoteDao_Impl implements NoteDao {
         } else {
           statement.bindLong(14, entity.getFolderId());
         }
+        final int _tmp_4 = entity.isCompleted() ? 1 : 0;
+        statement.bindLong(15, _tmp_4);
       }
     };
     this.__deletionAdapterOfNote = new EntityDeletionOrUpdateAdapter<Note>(__db) {
@@ -121,7 +125,7 @@ public final class NoteDao_Impl implements NoteDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `notes` SET `id` = ?,`title` = ?,`content` = ?,`category_id` = ?,`is_favorite` = ?,`is_archived` = ?,`created_at` = ?,`updated_at` = ?,`is_encrypted` = ?,`encryption_salt` = ?,`encryption_iv` = ?,`reminder_time` = ?,`has_reminder` = ?,`folder_id` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `notes` SET `id` = ?,`title` = ?,`content` = ?,`category_id` = ?,`is_favorite` = ?,`is_archived` = ?,`created_at` = ?,`updated_at` = ?,`is_encrypted` = ?,`encryption_salt` = ?,`encryption_iv` = ?,`reminder_time` = ?,`has_reminder` = ?,`folder_id` = ?,`is_completed` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -168,7 +172,9 @@ public final class NoteDao_Impl implements NoteDao {
         } else {
           statement.bindLong(14, entity.getFolderId());
         }
-        statement.bindLong(15, entity.getId());
+        final int _tmp_4 = entity.isCompleted() ? 1 : 0;
+        statement.bindLong(15, _tmp_4);
+        statement.bindLong(16, entity.getId());
       }
     };
     this.__preparedStmtOfDeleteNoteById = new SharedSQLiteStatement(__db) {
@@ -192,6 +198,14 @@ public final class NoteDao_Impl implements NoteDao {
       @NonNull
       public String createQuery() {
         final String _query = "UPDATE notes SET is_archived = 1 WHERE id = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfSetCompleted = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "UPDATE notes SET is_completed = ? WHERE id = ?";
         return _query;
       }
     };
@@ -295,6 +309,28 @@ public final class NoteDao_Impl implements NoteDao {
   }
 
   @Override
+  public void setCompleted(final long id, final boolean completed) {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfSetCompleted.acquire();
+    int _argIndex = 1;
+    final int _tmp = completed ? 1 : 0;
+    _stmt.bindLong(_argIndex, _tmp);
+    _argIndex = 2;
+    _stmt.bindLong(_argIndex, id);
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfSetCompleted.release(_stmt);
+    }
+  }
+
+  @Override
   public LiveData<List<NoteWithCategory>> getAllNotes() {
     final String _sql = "SELECT * FROM notes WHERE is_archived = 0 AND folder_id IS NULL ORDER BY updated_at DESC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
@@ -321,6 +357,7 @@ public final class NoteDao_Impl implements NoteDao {
             final int _cursorIndexOfReminderTime = CursorUtil.getColumnIndexOrThrow(_cursor, "reminder_time");
             final int _cursorIndexOfHasReminder = CursorUtil.getColumnIndexOrThrow(_cursor, "has_reminder");
             final int _cursorIndexOfFolderId = CursorUtil.getColumnIndexOrThrow(_cursor, "folder_id");
+            final int _cursorIndexOfIsCompleted = CursorUtil.getColumnIndexOrThrow(_cursor, "is_completed");
             final LongSparseArray<Category> _collectionCategory = new LongSparseArray<Category>();
             final LongSparseArray<ArrayList<ImageAttachment>> _collectionAttachments = new LongSparseArray<ArrayList<ImageAttachment>>();
             while (_cursor.moveToNext()) {
@@ -352,7 +389,7 @@ public final class NoteDao_Impl implements NoteDao {
             while (_cursor.moveToNext()) {
               final NoteWithCategory _item;
               final Note _tmpNote;
-              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId))) {
+              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId) && _cursor.isNull(_cursorIndexOfIsCompleted))) {
                 final String _tmpTitle;
                 if (_cursor.isNull(_cursorIndexOfTitle)) {
                   _tmpTitle = null;
@@ -425,6 +462,11 @@ public final class NoteDao_Impl implements NoteDao {
                   _tmpFolderId = _cursor.getLong(_cursorIndexOfFolderId);
                 }
                 _tmpNote.setFolderId(_tmpFolderId);
+                final boolean _tmpIsCompleted;
+                final int _tmp_4;
+                _tmp_4 = _cursor.getInt(_cursorIndexOfIsCompleted);
+                _tmpIsCompleted = _tmp_4 != 0;
+                _tmpNote.setCompleted(_tmpIsCompleted);
               } else {
                 _tmpNote = null;
               }
@@ -504,6 +546,7 @@ public final class NoteDao_Impl implements NoteDao {
             final int _cursorIndexOfReminderTime = CursorUtil.getColumnIndexOrThrow(_cursor, "reminder_time");
             final int _cursorIndexOfHasReminder = CursorUtil.getColumnIndexOrThrow(_cursor, "has_reminder");
             final int _cursorIndexOfFolderId = CursorUtil.getColumnIndexOrThrow(_cursor, "folder_id");
+            final int _cursorIndexOfIsCompleted = CursorUtil.getColumnIndexOrThrow(_cursor, "is_completed");
             final LongSparseArray<Category> _collectionCategory = new LongSparseArray<Category>();
             final LongSparseArray<ArrayList<ImageAttachment>> _collectionAttachments = new LongSparseArray<ArrayList<ImageAttachment>>();
             while (_cursor.moveToNext()) {
@@ -535,7 +578,7 @@ public final class NoteDao_Impl implements NoteDao {
             while (_cursor.moveToNext()) {
               final NoteWithCategory _item;
               final Note _tmpNote;
-              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId))) {
+              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId) && _cursor.isNull(_cursorIndexOfIsCompleted))) {
                 final String _tmpTitle;
                 if (_cursor.isNull(_cursorIndexOfTitle)) {
                   _tmpTitle = null;
@@ -608,6 +651,11 @@ public final class NoteDao_Impl implements NoteDao {
                   _tmpFolderId = _cursor.getLong(_cursorIndexOfFolderId);
                 }
                 _tmpNote.setFolderId(_tmpFolderId);
+                final boolean _tmpIsCompleted;
+                final int _tmp_4;
+                _tmp_4 = _cursor.getInt(_cursorIndexOfIsCompleted);
+                _tmpIsCompleted = _tmp_4 != 0;
+                _tmpNote.setCompleted(_tmpIsCompleted);
               } else {
                 _tmpNote = null;
               }
@@ -685,6 +733,7 @@ public final class NoteDao_Impl implements NoteDao {
             final int _cursorIndexOfReminderTime = CursorUtil.getColumnIndexOrThrow(_cursor, "reminder_time");
             final int _cursorIndexOfHasReminder = CursorUtil.getColumnIndexOrThrow(_cursor, "has_reminder");
             final int _cursorIndexOfFolderId = CursorUtil.getColumnIndexOrThrow(_cursor, "folder_id");
+            final int _cursorIndexOfIsCompleted = CursorUtil.getColumnIndexOrThrow(_cursor, "is_completed");
             final LongSparseArray<Category> _collectionCategory = new LongSparseArray<Category>();
             final LongSparseArray<ArrayList<ImageAttachment>> _collectionAttachments = new LongSparseArray<ArrayList<ImageAttachment>>();
             while (_cursor.moveToNext()) {
@@ -716,7 +765,7 @@ public final class NoteDao_Impl implements NoteDao {
             while (_cursor.moveToNext()) {
               final NoteWithCategory _item;
               final Note _tmpNote;
-              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId))) {
+              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId) && _cursor.isNull(_cursorIndexOfIsCompleted))) {
                 final String _tmpTitle;
                 if (_cursor.isNull(_cursorIndexOfTitle)) {
                   _tmpTitle = null;
@@ -789,6 +838,11 @@ public final class NoteDao_Impl implements NoteDao {
                   _tmpFolderId = _cursor.getLong(_cursorIndexOfFolderId);
                 }
                 _tmpNote.setFolderId(_tmpFolderId);
+                final boolean _tmpIsCompleted;
+                final int _tmp_4;
+                _tmp_4 = _cursor.getInt(_cursorIndexOfIsCompleted);
+                _tmpIsCompleted = _tmp_4 != 0;
+                _tmpNote.setCompleted(_tmpIsCompleted);
               } else {
                 _tmpNote = null;
               }
@@ -868,6 +922,7 @@ public final class NoteDao_Impl implements NoteDao {
             final int _cursorIndexOfReminderTime = CursorUtil.getColumnIndexOrThrow(_cursor, "reminder_time");
             final int _cursorIndexOfHasReminder = CursorUtil.getColumnIndexOrThrow(_cursor, "has_reminder");
             final int _cursorIndexOfFolderId = CursorUtil.getColumnIndexOrThrow(_cursor, "folder_id");
+            final int _cursorIndexOfIsCompleted = CursorUtil.getColumnIndexOrThrow(_cursor, "is_completed");
             final LongSparseArray<Category> _collectionCategory = new LongSparseArray<Category>();
             final LongSparseArray<ArrayList<ImageAttachment>> _collectionAttachments = new LongSparseArray<ArrayList<ImageAttachment>>();
             while (_cursor.moveToNext()) {
@@ -899,7 +954,7 @@ public final class NoteDao_Impl implements NoteDao {
             while (_cursor.moveToNext()) {
               final NoteWithCategory _item;
               final Note _tmpNote;
-              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId))) {
+              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId) && _cursor.isNull(_cursorIndexOfIsCompleted))) {
                 final String _tmpTitle;
                 if (_cursor.isNull(_cursorIndexOfTitle)) {
                   _tmpTitle = null;
@@ -972,6 +1027,11 @@ public final class NoteDao_Impl implements NoteDao {
                   _tmpFolderId = _cursor.getLong(_cursorIndexOfFolderId);
                 }
                 _tmpNote.setFolderId(_tmpFolderId);
+                final boolean _tmpIsCompleted;
+                final int _tmp_4;
+                _tmp_4 = _cursor.getInt(_cursorIndexOfIsCompleted);
+                _tmpIsCompleted = _tmp_4 != 0;
+                _tmpNote.setCompleted(_tmpIsCompleted);
               } else {
                 _tmpNote = null;
               }
@@ -1061,6 +1121,7 @@ public final class NoteDao_Impl implements NoteDao {
             final int _cursorIndexOfReminderTime = CursorUtil.getColumnIndexOrThrow(_cursor, "reminder_time");
             final int _cursorIndexOfHasReminder = CursorUtil.getColumnIndexOrThrow(_cursor, "has_reminder");
             final int _cursorIndexOfFolderId = CursorUtil.getColumnIndexOrThrow(_cursor, "folder_id");
+            final int _cursorIndexOfIsCompleted = CursorUtil.getColumnIndexOrThrow(_cursor, "is_completed");
             final LongSparseArray<Category> _collectionCategory = new LongSparseArray<Category>();
             final LongSparseArray<ArrayList<ImageAttachment>> _collectionAttachments = new LongSparseArray<ArrayList<ImageAttachment>>();
             while (_cursor.moveToNext()) {
@@ -1092,7 +1153,7 @@ public final class NoteDao_Impl implements NoteDao {
             while (_cursor.moveToNext()) {
               final NoteWithCategory _item;
               final Note _tmpNote;
-              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId))) {
+              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId) && _cursor.isNull(_cursorIndexOfIsCompleted))) {
                 final String _tmpTitle;
                 if (_cursor.isNull(_cursorIndexOfTitle)) {
                   _tmpTitle = null;
@@ -1165,6 +1226,11 @@ public final class NoteDao_Impl implements NoteDao {
                   _tmpFolderId = _cursor.getLong(_cursorIndexOfFolderId);
                 }
                 _tmpNote.setFolderId(_tmpFolderId);
+                final boolean _tmpIsCompleted;
+                final int _tmp_4;
+                _tmp_4 = _cursor.getInt(_cursorIndexOfIsCompleted);
+                _tmpIsCompleted = _tmp_4 != 0;
+                _tmpNote.setCompleted(_tmpIsCompleted);
               } else {
                 _tmpNote = null;
               }
@@ -1244,6 +1310,7 @@ public final class NoteDao_Impl implements NoteDao {
             final int _cursorIndexOfReminderTime = CursorUtil.getColumnIndexOrThrow(_cursor, "reminder_time");
             final int _cursorIndexOfHasReminder = CursorUtil.getColumnIndexOrThrow(_cursor, "has_reminder");
             final int _cursorIndexOfFolderId = CursorUtil.getColumnIndexOrThrow(_cursor, "folder_id");
+            final int _cursorIndexOfIsCompleted = CursorUtil.getColumnIndexOrThrow(_cursor, "is_completed");
             final LongSparseArray<Category> _collectionCategory = new LongSparseArray<Category>();
             final LongSparseArray<ArrayList<ImageAttachment>> _collectionAttachments = new LongSparseArray<ArrayList<ImageAttachment>>();
             while (_cursor.moveToNext()) {
@@ -1274,7 +1341,7 @@ public final class NoteDao_Impl implements NoteDao {
             final NoteWithCategory _result;
             if (_cursor.moveToFirst()) {
               final Note _tmpNote;
-              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId))) {
+              if (!(_cursor.isNull(_cursorIndexOfId) && _cursor.isNull(_cursorIndexOfTitle) && _cursor.isNull(_cursorIndexOfContent) && _cursor.isNull(_cursorIndexOfCategoryId) && _cursor.isNull(_cursorIndexOfIsFavorite) && _cursor.isNull(_cursorIndexOfIsArchived) && _cursor.isNull(_cursorIndexOfCreatedAt) && _cursor.isNull(_cursorIndexOfUpdatedAt) && _cursor.isNull(_cursorIndexOfIsEncrypted) && _cursor.isNull(_cursorIndexOfEncryptionSalt) && _cursor.isNull(_cursorIndexOfEncryptionIv) && _cursor.isNull(_cursorIndexOfReminderTime) && _cursor.isNull(_cursorIndexOfHasReminder) && _cursor.isNull(_cursorIndexOfFolderId) && _cursor.isNull(_cursorIndexOfIsCompleted))) {
                 final String _tmpTitle;
                 if (_cursor.isNull(_cursorIndexOfTitle)) {
                   _tmpTitle = null;
@@ -1347,6 +1414,11 @@ public final class NoteDao_Impl implements NoteDao {
                   _tmpFolderId = _cursor.getLong(_cursorIndexOfFolderId);
                 }
                 _tmpNote.setFolderId(_tmpFolderId);
+                final boolean _tmpIsCompleted;
+                final int _tmp_4;
+                _tmp_4 = _cursor.getInt(_cursorIndexOfIsCompleted);
+                _tmpIsCompleted = _tmp_4 != 0;
+                _tmpNote.setCompleted(_tmpIsCompleted);
               } else {
                 _tmpNote = null;
               }

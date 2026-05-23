@@ -100,4 +100,11 @@ public class NoteRepository {
             imageDao.deleteAttachmentById(id);
         });
     }
+
+    public void toggleCompleted(Note note) {
+        note.setCompleted(!note.isCompleted());
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            noteDao.setCompleted(note.getId(), note.isCompleted());
+        });
+    }
 }

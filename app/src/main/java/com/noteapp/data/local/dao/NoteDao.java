@@ -58,4 +58,7 @@ public interface NoteDao {
 
     @Query("UPDATE notes SET is_archived = 1 WHERE id = :id")
     void archiveNote(long id);
+
+    @Query("UPDATE notes SET is_completed = :completed WHERE id = :id")
+    void setCompleted(long id, boolean completed);
 }

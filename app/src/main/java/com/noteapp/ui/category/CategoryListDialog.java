@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -91,14 +92,23 @@ public class CategoryListDialog extends DialogFragment {
         public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
             Category category = categories.get(position);
             holder.text1.setText(category.getName());
-            holder.text2.setText("长按删除 | 点击编辑");
+            boolean isWork = "Work".equals(category.getName());
+            holder.text2.setText(isWork ? "🔒 默认分类，不可修改" : "长按删除 | 点击编辑");
 
             holder.itemView.setOnClickListener(v -> {
+                if (isWork) {
+                    Toast.makeText(getContext(), "Work 分类不可编辑", Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 CategoryEditDialog.newInstance(category.getName(), category.getColor(), category.getId())
                         .show(getParentFragmentManager(), "CategoryEdit");
             });
 
             holder.itemView.setOnLongClickListener(v -> {
+                if (isWork) {
+                    Toast.makeText(getContext(), "Work 分类不可删除", Toast.LENGTH_SHORT).show();
+                    return true;
+                }
                 new MaterialAlertDialogBuilder(requireContext())
                         .setTitle("删除分类")
                         .setMessage(R.string.delete_category_confirm)

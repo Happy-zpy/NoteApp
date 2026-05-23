@@ -12,7 +12,8 @@
       "Read(//d/Android/Sdk/**)",
       "Bash(find /d -name \"gradle-*.zip\")",
       "Read(//c/Users/20489/.gradle/wrapper/dists/**)",
-      "Read(//c/Users/20489/.gradle/**)"
+      "Read(//c/Users/20489/.gradle/**)",
+      "Bash(cat ~/.claude/settings.json 2>/dev/null || echo \"NOT FOUND\")"
     ]
   }
 }

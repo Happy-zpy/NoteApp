@@ -67,12 +67,16 @@ public class Note {
     @ColumnInfo(name = "folder_id")
     private Long folderId;
 
+    @ColumnInfo(name = "is_completed")
+    private boolean isCompleted;
+
     public Note(String title, String content, Long categoryId) {
         this.title = title;
         this.content = content;
         this.categoryId = categoryId;
         this.isFavorite = false;
         this.isArchived = false;
+        this.isCompleted = false;
         this.createdAt = System.currentTimeMillis();
         this.updatedAt = System.currentTimeMillis();
     }
@@ -118,4 +122,7 @@ public class Note {
 
     public Long getFolderId() { return folderId; }
     public void setFolderId(Long folderId) { this.folderId = folderId; }
+
+    public boolean isCompleted() { return isCompleted; }
+    public void setCompleted(boolean completed) { isCompleted = completed; }
 }

@@ -61,6 +61,11 @@ public class FolderNotesActivity extends AppCompatActivity {
             }
             @Override
             public void onFolderClick(com.noteapp.data.local.entity.NoteFolder folder) {}
+
+            @Override
+            public void onNoteLongClick(NoteWithCategory note) {
+                noteRepo.toggleCompleted(note.getNote());
+            }
         });
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);

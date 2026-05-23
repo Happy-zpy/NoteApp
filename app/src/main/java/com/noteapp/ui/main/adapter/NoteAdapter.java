@@ -32,6 +32,7 @@ public class NoteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     public interface OnItemClickListener {
         void onNoteClick(NoteWithCategory note);
         void onFolderClick(NoteFolder folder);
+        void onNoteLongClick(NoteWithCategory note);
     }
 
     public NoteAdapter(OnItemClickListener listener) {
@@ -99,7 +100,7 @@ public class NoteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     class NoteHolder extends RecyclerView.ViewHolder {
-        TextView tvTitle, tvSnippet, tvDate, tvCategory;
+        TextView tvTitle, tvSnippet, tvDate, tvCategory, tvReminder;
         ImageView ivHasImage, ivLock;
 
         NoteHolder(View v) {
@@ -108,6 +109,7 @@ public class NoteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             tvSnippet = v.findViewById(R.id.tvSnippet);
             tvDate = v.findViewById(R.id.tvDate);
             tvCategory = v.findViewById(R.id.tvCategory);
+            tvReminder = v.findViewById(R.id.tvReminder);
             ivHasImage = v.findViewById(R.id.ivHasImage);
             ivLock = v.findViewById(R.id.ivLock);
         }
@@ -134,7 +136,23 @@ public class NoteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             ivHasImage.setVisibility(item.hasImages() ? View.VISIBLE : View.GONE);
             ivLock.setVisibility(item.getNote().isEncrypted() ? View.VISIBLE : View.GONE);
+
+            boolean isWork = "Work".equals(catName);
+            if (isWork && item.getNote().isCompleted()) {
+                itemView.setBackgroundColor(0xFFE0E0E0);
+                tvTitle.setText(tvTitle.getText() + " ✓");
+            } else {
+                itemView.setBackgroundColor(0xFFFFFFFF);
+            }
+
             itemView.setOnClickListener(v -> listener.onNoteClick(item));
+            itemView.setOnLongClickListener(v -> {
+                if (isWork) {
+                    listener.onNoteLongClick(item);
+                    return true;
+                }
+                return false;
+            });
         }
     }
 
@@ -159,7 +177,4 @@ public class NoteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             tvCategory.setVisibility(View.GONE);
             ivHasImage.setVisibility(View.GONE);
             ivLock.setVisibility(View.GONE);
-            itemView.setOnClickListener(v -> listener.onFolderClick(folder));
-        }
-    }
-}
+            itemView.setOn
