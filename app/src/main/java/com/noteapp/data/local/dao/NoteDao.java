@@ -61,4 +61,7 @@ public interface NoteDao {
 
     @Query("UPDATE notes SET is_completed = :completed WHERE id = :id")
     void setCompleted(long id, boolean completed);
+
+    @Query("UPDATE notes SET has_reminder = 0, reminder_time = 0 WHERE id = :id")
+    void clearReminder(long id);
 }

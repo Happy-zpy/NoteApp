@@ -13,84 +13,109 @@ import android.os.Build;
 
 import androidx.core.app.NotificationCompat;
 
+import com.noteapp.data.local.AppDatabase;
 import com.noteapp.ui.editor.EditorActivity;
 
 public class NoteReminderReceiver extends BroadcastReceiver {
 
     private static final String CHANNEL_ID = "note_reminder_channel";
-    private static final String CHANNEL_NAME = "笔记提醒";
+    private static final String ACTION_STOP = "com.noteapp.STOP";
+
+    private static Ringtone currentRingtone;
+
+    public static void stopRingtone() {
+        if (currentRingtone != null) {
+            if (currentRingtone.isPlaying()) currentRingtone.stop();
+            currentRingtone = null;
+        }
+    }
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        long noteId = intent.getLongExtra("noteId", -1);
+        int noteId = intent.getIntExtra("noteId", -1);
+
+        if (ACTION_STOP.equals(intent.getAction())) {
+            stopRingtone();
+            clearReminder(context, noteId);
+            cancelNotification(context, noteId);
+            return;
+        }
+
+        // Normal trigger
+        long lNoteId = intent.getLongExtra("noteId", -1);
         String title = intent.getStringExtra("noteTitle");
         if (title == null) title = "提醒";
 
-        createNotificationChannel(context);
+        createChannel(context);
 
+        // Open note
         Intent openIntent = new Intent(context, EditorActivity.class);
-        openIntent.putExtra("noteId", noteId);
-        openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent pendingIntent = PendingIntent.getActivity(
-                context, (int) noteId, openIntent,
+        openIntent.putExtra("noteId", lNoteId);
+        openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        PendingIntent openPending = PendingIntent.getActivity(
+                context, (int) lNoteId, openIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        Uri alarmSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
-        if (alarmSound == null) {
-            alarmSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
-        }
-
-        // Play sound directly
-        if (alarmSound != null) {
-            Ringtone ringtone = RingtoneManager.getRingtone(context, alarmSound);
-            if (ringtone != null) {
-                ringtone.play();
-            }
-        }
+        // Stop button
+        Intent stopIntent = new Intent(context, NoteReminderReceiver.class);
+        stopIntent.setAction(ACTION_STOP);
+        stopIntent.putExtra("noteId", (int) lNoteId);
+        PendingIntent stopPending = PendingIntent.getBroadcast(
+                context, (int) lNoteId, stopIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
-                .setContentTitle("📝 笔记提醒")
-                .setContentText(title)
-                .setAutoCancel(true)
-                .setSound(alarmSound)
+                .setContentTitle("📝 " + title)
+                .setContentText("笔记提醒时间到了")
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setContentIntent(pendingIntent)
-                .setVibrate(new long[]{0, 500, 200, 500});
+                .setAutoCancel(true)
+                .setContentIntent(openPending)
+                .setDeleteIntent(stopPending)
+                .setVibrate(new long[]{0, 500, 200, 500})
+                .addAction(android.R.drawable.ic_menu_close_clear_cancel, "关闭", stopPending);
 
         NotificationManager manager = (NotificationManager)
                 context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager != null) {
-            manager.notify((int) noteId, builder.build());
+            manager.notify((int) lNoteId, builder.build());
+        }
+
+        playRingtone(context);
+    }
+
+    private static void clearReminder(Context context, long noteId) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            AppDatabase db = AppDatabase.getInstance(context.getApplicationContext());
+            db.noteDao().clearReminder(noteId);
+        });
+    }
+
+    private static void playRingtone(Context context) {
+        stopRingtone();
+        Uri sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+        if (sound == null) sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+        if (sound != null) {
+            currentRingtone = RingtoneManager.getRingtone(context, sound);
+            if (currentRingtone != null) currentRingtone.play();
         }
     }
 
-    public static void createNotificationChannel(Context context) {
+    private static void cancelNotification(Context context, int noteId) {
+        NotificationManager manager = (NotificationManager)
+                context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager != null) manager.cancel(noteId);
+    }
+
+    private static void createChannel(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationManager manager = context.getSystemService(NotificationManager.class);
-            if (manager != null) {
-                manager.deleteNotificationChannel(CHANNEL_ID);
-            }
-
-            Uri sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
-            if (sound == null) {
-                sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
-            }
-
             NotificationChannel channel = new NotificationChannel(
-                    CHANNEL_ID,
-                    CHANNEL_NAME,
-                    NotificationManager.IMPORTANCE_HIGH
-            );
-            channel.setDescription("笔记提醒通知");
+                    CHANNEL_ID, "笔记提醒", NotificationManager.IMPORTANCE_HIGH);
             channel.enableVibration(true);
-            if (sound != null) {
-                channel.setSound(sound, null);
-            }
-            if (manager != null) {
-                manager.createNotificationChannel(channel);
-            }
+            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            if (manager != null) manager.createNotificationChannel(channel);
         }
     }
 }

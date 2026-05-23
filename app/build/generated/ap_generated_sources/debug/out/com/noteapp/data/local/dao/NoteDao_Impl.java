@@ -52,6 +52,8 @@ public final class NoteDao_Impl implements NoteDao {
 
   private final SharedSQLiteStatement __preparedStmtOfSetCompleted;
 
+  private final SharedSQLiteStatement __preparedStmtOfClearReminder;
+
   public NoteDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
     this.__insertionAdapterOfNote = new EntityInsertionAdapter<Note>(__db) {
@@ -209,6 +211,14 @@ public final class NoteDao_Impl implements NoteDao {
         return _query;
       }
     };
+    this.__preparedStmtOfClearReminder = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "UPDATE notes SET has_reminder = 0, reminder_time = 0 WHERE id = ?";
+        return _query;
+      }
+    };
   }
 
   @Override
@@ -327,6 +337,25 @@ public final class NoteDao_Impl implements NoteDao {
       }
     } finally {
       __preparedStmtOfSetCompleted.release(_stmt);
+    }
+  }
+
+  @Override
+  public void clearReminder(final long id) {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfClearReminder.acquire();
+    int _argIndex = 1;
+    _stmt.bindLong(_argIndex, id);
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfClearReminder.release(_stmt);
     }
   }
 

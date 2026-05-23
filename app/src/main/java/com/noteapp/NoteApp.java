@@ -10,7 +10,6 @@ public class NoteApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        NoteReminderReceiver.createNotificationChannel(this);
         seedCategories();
     }
 

@@ -3608,6 +3608,7 @@ id tvCategory
 id tvDate
 id tvEmptyMessage
 id tvPreview
+id tvReminder
 id tvSnippet
 id tvTitle
 id unchecked

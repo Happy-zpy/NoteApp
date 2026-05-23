@@ -1,54 +1,58 @@
 [
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/item_color.xml",
-        "source": "com.noteapp-main-41:/layout/item_color.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\item_image_attachment.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\item_image_attachment.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/fragment_notes.xml",
-        "source": "com.noteapp-main-41:/layout/fragment_notes.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\activity_editor.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_editor.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/dialog_category_list.xml",
-        "source": "com.noteapp-main-41:/layout/dialog_category_list.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\activity_folder_notes.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_folder_notes.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/item_note.xml",
-        "source": "com.noteapp-main-41:/layout/item_note.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\activity_search.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_search.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/activity_search.xml",
-        "source": "com.noteapp-main-41:/layout/activity_search.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\activity_folder_list.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_folder_list.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/activity_editor.xml",
-        "source": "com.noteapp-main-41:/layout/activity_editor.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\item_note.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\item_note.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/dialog_datetime_picker.xml",
-        "source": "com.noteapp-main-41:/layout/dialog_datetime_picker.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\fragment_notes.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\fragment_notes.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/activity_folder_notes.xml",
-        "source": "com.noteapp-main-41:/layout/activity_folder_notes.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\dialog_create_folder.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_create_folder.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/dialog_create_folder.xml",
-        "source": "com.noteapp-main-41:/layout/dialog_create_folder.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\dialog_category_edit.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_category_edit.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/dialog_category_edit.xml",
-        "source": "com.noteapp-main-41:/layout/dialog_category_edit.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\item_color.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\item_color.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/item_image_attachment.xml",
-        "source": "com.noteapp-main-41:/layout/item_image_attachment.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\activity_main.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_main.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/activity_main.xml",
-        "source": "com.noteapp-main-41:/layout/activity_main.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\dialog_category_list.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_category_list.xml"
     },
     {
-        "merged": "com.noteapp-mergeDebugResources-38:/layout/activity_folder_list.xml",
-        "source": "com.noteapp-main-41:/layout/activity_folder_list.xml"
+        "merged": "com.noteapp-mergeDebugResources-38:/layout/activity_reminder_dialog.xml",
+        "source": "com.noteapp-main-41:/layout/activity_reminder_dialog.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-mergeDebugResources-38:\\layout\\dialog_datetime_picker.xml",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_datetime_picker.xml"
     }
 ]

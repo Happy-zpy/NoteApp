@@ -64,6 +64,9 @@ public class SearchActivity extends AppCompatActivity {
 
             @Override
             public void onNoteLongClick(NoteWithCategory note) {}
+
+            @Override
+            public void onReminderClick(NoteWithCategory note) {}
         });
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);

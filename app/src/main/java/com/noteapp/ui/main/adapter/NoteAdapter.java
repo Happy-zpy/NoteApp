@@ -33,6 +33,7 @@ public class NoteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         void onNoteClick(NoteWithCategory note);
         void onFolderClick(NoteFolder folder);
         void onNoteLongClick(NoteWithCategory note);
+        void onReminderClick(NoteWithCategory note);
     }
 
     public NoteAdapter(OnItemClickListener listener) {
@@ -137,6 +138,14 @@ public class NoteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             ivHasImage.setVisibility(item.hasImages() ? View.VISIBLE : View.GONE);
             ivLock.setVisibility(item.getNote().isEncrypted() ? View.VISIBLE : View.GONE);
 
+            if (item.getNote().hasReminder()) {
+                tvReminder.setText("⏰ " + dateFormat.format(new Date(item.getNote().getReminderTime())));
+                tvReminder.setVisibility(View.VISIBLE);
+                tvReminder.setOnClickListener(v -> listener.onReminderClick(item));
+            } else {
+                tvReminder.setVisibility(View.GONE);
+            }
+
             boolean isWork = "Work".equals(catName);
             if (isWork && item.getNote().isCompleted()) {
                 itemView.setBackgroundColor(0xFFE0E0E0);
@@ -177,4 +186,7 @@ public class NoteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             tvCategory.setVisibility(View.GONE);
             ivHasImage.setVisibility(View.GONE);
             ivLock.setVisibility(View.GONE);
-            itemView.setOn
+            itemView.setOnClickListener(v -> listener.onFolderClick(folder));
+        }
+    }
+}

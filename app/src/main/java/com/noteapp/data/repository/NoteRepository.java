@@ -107,4 +107,12 @@ public class NoteRepository {
             noteDao.setCompleted(note.getId(), note.isCompleted());
         });
     }
+
+    public void cancelReminder(Note note) {
+        note.setHasReminder(false);
+        note.setReminderTime(0);
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            noteDao.updateNote(note);
+        });
+    }
 }

@@ -3,6 +3,7 @@ package com.noteapp.ui.folder;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -65,6 +66,13 @@ public class FolderNotesActivity extends AppCompatActivity {
             @Override
             public void onNoteLongClick(NoteWithCategory note) {
                 noteRepo.toggleCompleted(note.getNote());
+            }
+
+            @Override
+            public void onReminderClick(NoteWithCategory note) {
+                com.noteapp.util.ReminderHelper.cancelReminder(FolderNotesActivity.this, note.getNote().getId());
+                noteRepo.cancelReminder(note.getNote());
+                Toast.makeText(FolderNotesActivity.this, "提醒已取消", Toast.LENGTH_SHORT).show();
             }
         });
         recyclerView.setLayoutManager(new LinearLayoutManager(this));

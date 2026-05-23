@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.Toast;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -22,6 +23,7 @@ import com.noteapp.data.repository.FolderRepository;
 import com.noteapp.data.repository.NoteRepository;
 import com.noteapp.ui.editor.EditorActivity;
 import com.noteapp.ui.folder.FolderNotesActivity;
+import com.noteapp.util.ReminderHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -86,6 +88,13 @@ public class NotesFragment extends Fragment {
             @Override
             public void onNoteLongClick(NoteWithCategory note) {
                 noteRepo.toggleCompleted(note.getNote());
+            }
+
+            @Override
+            public void onReminderClick(NoteWithCategory note) {
+                ReminderHelper.cancelReminder(requireContext(), note.getNote().getId());
+                noteRepo.cancelReminder(note.getNote());
+                Toast.makeText(getContext(), "提醒已取消", Toast.LENGTH_SHORT).show();
             }
         });
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));

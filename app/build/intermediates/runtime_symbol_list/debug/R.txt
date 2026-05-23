@@ -3607,6 +3607,7 @@ int id tvCategory 0x7f0801ff
 int id tvDate 0x7f080200
 int id tvEmptyMessage 0x7f080201
 int id tvPreview 0x7f080202
+int id tvReminder 0x7f080228
 int id tvSnippet 0x7f080203
 int id tvTitle 0x7f080204
 int id unchecked 0x7f080205

@@ -36,6 +36,7 @@ import com.noteapp.data.model.NoteWithCategory;
 import com.noteapp.data.repository.CategoryRepository;
 import com.noteapp.data.repository.NoteRepository;
 import com.noteapp.data.repository.NoteViewModelFactory;
+import com.noteapp.receiver.NoteReminderReceiver;
 import com.noteapp.util.ReminderHelper;
 
 import java.text.SimpleDateFormat;
@@ -75,6 +76,8 @@ public class EditorActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_editor);
+
+        NoteReminderReceiver.stopRingtone();
 
         com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);

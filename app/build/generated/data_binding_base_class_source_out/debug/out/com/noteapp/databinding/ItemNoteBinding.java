@@ -33,6 +33,9 @@ public final class ItemNoteBinding implements ViewBinding {
   public final TextView tvDate;
 
   @NonNull
+  public final TextView tvReminder;
+
+  @NonNull
   public final TextView tvSnippet;
 
   @NonNull
@@ -40,12 +43,13 @@ public final class ItemNoteBinding implements ViewBinding {
 
   private ItemNoteBinding(@NonNull MaterialCardView rootView, @NonNull ImageView ivHasImage,
       @NonNull ImageView ivLock, @NonNull TextView tvCategory, @NonNull TextView tvDate,
-      @NonNull TextView tvSnippet, @NonNull TextView tvTitle) {
+      @NonNull TextView tvReminder, @NonNull TextView tvSnippet, @NonNull TextView tvTitle) {
     this.rootView = rootView;
     this.ivHasImage = ivHasImage;
     this.ivLock = ivLock;
     this.tvCategory = tvCategory;
     this.tvDate = tvDate;
+    this.tvReminder = tvReminder;
     this.tvSnippet = tvSnippet;
     this.tvTitle = tvTitle;
   }
@@ -101,6 +105,12 @@ public final class ItemNoteBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvReminder;
+      TextView tvReminder = ViewBindings.findChildViewById(rootView, id);
+      if (tvReminder == null) {
+        break missingId;
+      }
+
       id = R.id.tvSnippet;
       TextView tvSnippet = ViewBindings.findChildViewById(rootView, id);
       if (tvSnippet == null) {
@@ -114,7 +124,7 @@ public final class ItemNoteBinding implements ViewBinding {
       }
 
       return new ItemNoteBinding((MaterialCardView) rootView, ivHasImage, ivLock, tvCategory,
-          tvDate, tvSnippet, tvTitle);
+          tvDate, tvReminder, tvSnippet, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -1,150 +1,154 @@
 [
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-hdpi_ic_launcher.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-hdpi/ic_launcher.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\xml_file_paths.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\xml\\file_paths.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/drawable_ic_back.xml.flat",
-        "source": "com.noteapp-main-41:/drawable/ic_back.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_back.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_back.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_item_color.xml.flat",
-        "source": "com.noteapp-main-41:/layout/item_color.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_item_image_attachment.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\item_image_attachment.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/drawable_ic_folder.xml.flat",
-        "source": "com.noteapp-main-41:/drawable/ic_folder.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_fragment_notes.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\fragment_notes.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/drawable_ic_lock.xml.flat",
-        "source": "com.noteapp-main-41:/drawable/ic_lock.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_reminder_dialog.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_reminder_dialog.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_activity_search.xml.flat",
-        "source": "com.noteapp-main-41:/layout/activity_search.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_image.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_image.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/menu_main_menu.xml.flat",
-        "source": "com.noteapp-main-41:/menu/main_menu.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_main.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_main.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_activity_folder_list.xml.flat",
-        "source": "com.noteapp-main-41:/layout/activity_folder_list.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-mdpi_ic_launcher_foreground.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-mdpi\\ic_launcher_foreground.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/xml_file_paths.xml.flat",
-        "source": "com.noteapp-main-41:/xml/file_paths.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_editor.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_editor.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_dialog_category_edit.xml.flat",
-        "source": "com.noteapp-main-41:/layout/dialog_category_edit.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-xhdpi\\ic_launcher_round.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/drawable_bg_category_chip.xml.flat",
-        "source": "com.noteapp-main-41:/drawable/bg_category_chip.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_add.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_add.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-mdpi_ic_launcher_round.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-mdpi/ic_launcher_round.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-xxhdpi\\ic_launcher_foreground.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-xhdpi_ic_launcher_foreground.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-xhdpi/ic_launcher_foreground.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-hdpi\\ic_launcher.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/menu_editor_menu.xml.flat",
-        "source": "com.noteapp-main-41:/menu/editor_menu.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_dialog_category_list.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_category_list.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-xxxhdpi/ic_launcher_round.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-hdpi\\ic_launcher_round.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-hdpi_ic_launcher_round.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-hdpi/ic_launcher_round.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_folder_notes.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_folder_notes.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_dialog_datetime_picker.xml.flat",
-        "source": "com.noteapp-main-41:/layout/dialog_datetime_picker.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-xhdpi_ic_launcher_foreground.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-xhdpi\\ic_launcher_foreground.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-xxhdpi/ic_launcher_foreground.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_folder.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_folder.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_activity_folder_notes.xml.flat",
-        "source": "com.noteapp-main-41:/layout/activity_folder_notes.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-xxhdpi\\ic_launcher.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_activity_editor.xml.flat",
-        "source": "com.noteapp-main-41:/layout/activity_editor.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_dialog_datetime_picker.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_datetime_picker.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-xxxhdpi_ic_launcher.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-xxxhdpi/ic_launcher.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-xxxhdpi\\ic_launcher.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_dialog_category_list.xml.flat",
-        "source": "com.noteapp-main-41:/layout/dialog_category_list.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-xxhdpi\\ic_launcher_round.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_dialog_create_folder.xml.flat",
-        "source": "com.noteapp-main-41:/layout/dialog_create_folder.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-mdpi\\ic_launcher.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-xhdpi_ic_launcher.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-xhdpi/ic_launcher.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-mdpi\\ic_launcher_round.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/drawable_ic_image.xml.flat",
-        "source": "com.noteapp-main-41:/drawable/ic_image.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_item_note.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\item_note.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_activity_main.xml.flat",
-        "source": "com.noteapp-main-41:/layout/activity_main.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\menu_editor_menu.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\menu\\editor_menu.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_item_note.xml.flat",
-        "source": "com.noteapp-main-41:/layout/item_note.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_dialog_create_folder.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_create_folder.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/drawable_ic_add.xml.flat",
-        "source": "com.noteapp-main-41:/drawable/ic_add.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-xhdpi\\ic_launcher.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-hdpi_ic_launcher_foreground.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-hdpi/ic_launcher_foreground.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_search.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_search.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_item_image_attachment.xml.flat",
-        "source": "com.noteapp-main-41:/layout/item_image_attachment.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_dialog_category_edit.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\dialog_category_edit.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-xhdpi_ic_launcher_round.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-xhdpi/ic_launcher_round.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_activity_folder_list.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\activity_folder_list.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-xxhdpi/ic_launcher_round.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-hdpi_ic_launcher_foreground.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-hdpi\\ic_launcher_foreground.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-mdpi_ic_launcher_foreground.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-mdpi/ic_launcher_foreground.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-xxxhdpi/ic_launcher_foreground.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\layout_item_color.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\layout\\item_color.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/layout_fragment_notes.xml.flat",
-        "source": "com.noteapp-main-41:/layout/fragment_notes.xml"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\menu_main_menu.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\menu\\main_menu.xml"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-mdpi_ic_launcher.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-mdpi/ic_launcher.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\mipmap-xxxhdpi\\ic_launcher_foreground.webp"
     },
     {
-        "merged": "com.noteapp-merged_res-39:/mipmap-xxhdpi_ic_launcher.webp.flat",
-        "source": "com.noteapp-main-41:/mipmap-xxhdpi/ic_launcher.webp"
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_ic_lock.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\ic_lock.xml"
+    },
+    {
+        "merged": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-merged_res-39:\\drawable_bg_category_chip.xml.flat",
+        "source": "D:\\Android\\.gradle\\daemon\\8.5\\com.noteapp-main-41:\\drawable\\bg_category_chip.xml"
     }
 ]
